@@ -1,7 +1,7 @@
 <?php
 class Monster extends Character
 {
-    private int $level;
+    private int $level; // TODO: убрать level
     private int $experienceReward;
     private int $goldReward;
 
@@ -10,7 +10,7 @@ class Monster extends Character
         int $health,
         float $attack,
         int $defense,
-        int $level,
+        int $level, // TODO: убрать level
         int $experienceReward,
         int $goldReward
     ) {

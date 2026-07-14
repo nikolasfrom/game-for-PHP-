@@ -4,7 +4,7 @@ class Mage extends Hero
     private int $attackController;
     public function __construct(string $name, int $health, float $attack, int $defense, int $potions)
     {
-        parent::__construct($name, $health, $attack, $defense, $potions);
+        parent::__construct($name, $health, $attack, $defense, $potions); // TODO: мы знаем заранее все данные поэтому можем их тут прямо прописать
         $this->attackController = 0;
     }
 

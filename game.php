@@ -1,4 +1,5 @@
 <?php
+
 class Game
 {
     private Hero $Warrior;
@@ -11,7 +12,7 @@ class Game
     private array $monsters;
     private function __construct()
     {
-        $this->Warrior = new Hero("Warrior", 120, 20.0, 8, 2);
+        $this->Warrior = new Hero("Warrior", 120, 20.0, 8, 2); // TODO: сделать отдельный класс для Warrior
         $this->Mage = new Mage("Mage", 75, 30.0, 2, 4);
         $this->Rogue = new Rouge("Rogue", 90, 25.0, 4, 3);
 
@@ -48,7 +49,7 @@ class Game
             while ($selectedHero->isAlive() && $monster->isAlive()) {
                 echo "Your turn! Choose an action:\n";
                 echo "1. Attack\n";
-                echo "2. Use Potion\n";
+                echo "2. Use Potion\n"; // TODO: добавить пункт с монеткой
                 $actionChoice = (int)readline("Enter the number of your action: ");
 
                 switch ($actionChoice) {
@@ -56,7 +57,7 @@ class Game
                         $selectedHero->attack($monster);
                         break;
                     case 2:
-                        $selectedHero->usePotion();
+                        $selectedHero->usePotion(); // TODO: добавить разные виды зелья с разным эффектом (3 штуки)
                         break;
                     default:
                         echo "Invalid action. You lose your turn.\n";
@@ -66,6 +67,8 @@ class Game
                 if ($monster->isAlive()) {
                     $monster->attack($selectedHero);
                 }
+
+                // TODO: добавить вывод информации о текущем состоянии героя и монстра после каждого хода
             }
 
             if ($selectedHero->isAlive()) {
@@ -78,4 +81,9 @@ class Game
             }
         }
     }
+
+    // TODO: showMenu() - сделать функцию с меню
+
+    // TODO: generagateMonster(): Monster - сделать функцию генерации монстра с рандомными параметрами
+    // TODO: getHero(Hero::class)
 }
