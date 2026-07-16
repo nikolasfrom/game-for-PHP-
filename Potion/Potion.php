@@ -1,5 +1,5 @@
 <?php
-abstract class Potion
+abstract class Potion // TODO: добавить стоимость
 {
     private string $name;
     private int $healthRestore;

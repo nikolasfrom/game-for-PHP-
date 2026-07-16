@@ -1,12 +1,12 @@
 <?php
 
-abstract class Character // DO: сделать абстрактным классом
+abstract class Character
 {
     protected string $name;
     protected int $health;
     protected int $maxHealth;
     protected float $attack;
-    protected float  $defense; // DO: защиту тоже можно сделать float
+    protected float  $defense;
     protected int $hunger; // ситось персонажа 0 сити 100 помер (((
     protected int $sanity; // 0 адекват 100 = помер ((( 
 

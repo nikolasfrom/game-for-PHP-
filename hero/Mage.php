@@ -1,8 +1,8 @@
 <?php
 class Mage extends Hero
 {
-    private float $dmg;
-    private int $hp;
+    private float $dmg; // TODO: убрать
+    private int $hp; // TODO: убрать
     private int $attackController;
     public function __construct()
     {

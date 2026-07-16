@@ -2,8 +2,8 @@
 
 class Rogue extends Hero
 {
-    private float $dmg;
-    private int $hp;
+    private float $dmg; // TODO: убрать
+    private int $hp; // TODO: убрать
     private int $criticalHitChance; // chance to deal double damage
     private int $criticalHitMultiplier; // multiplier for critical hit damage
 

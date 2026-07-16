@@ -5,9 +5,6 @@ class Game
     private $shop = new Shop();
 
 
-    // DO: сделать отдельный класс для Warrior
-
-
 
 
 
@@ -67,44 +64,63 @@ class Game
     //         }
     //     }
     // }
-    public function getHero(string $heroClass): ?Hero      //DO: getHero(Hero::class)
+    public function getHero(string $heroChoice): ?Hero  
     {
-        if ($heroClass === Warrior::class) {
+        if ($heroChoice === '1') {
             return new Warrior();
-        } elseif ($heroClass === Mage::class) {
+        } elseif ($heroChoice === '2') {
             return new Mage();
-        } elseif ($heroClass === Rogue::class) {
+        } elseif ($heroChoice === '3') {
             return new Rogue();
+        } else {
+            return null;
         }
+
+        // return match($heroClass) { // TODO: сделать вот так
+        //     Warrior::class => new Warrior(),
+        //     Mage::class => new Mage(),
+        //     Rogue::class => new Rogue(),
+        //     default => null,
+        // };
 
         // TODO: showMenu() - сделать функцию с меню
 
 
 
     }
-    public function showMenu(): void
+
+    private getChoice(): int
     {
-        echo "Welcome to the game!\n";
+         echo "Welcome to the game!\n";
         echo "Choose your hero:\n";
         echo "1. Warrior\n";
         echo "2. Mage\n";
         echo "3. Rogue\n";
         $heroChoice = (int)readline("Enter the number of your choice: ");
 
-        switch ($heroChoice) {
-            case 1:
-                $selectedHero = new Warrior();
-                break;
-            case 2:
-                $selectedHero = new Mage();
-                break;
-            case 3:
-                $selectedHero = new Rogue();
-                break;
-            default:
-                echo "Invalid choice. Exiting game.\n";
-                return;
-        }
+        return $heroChoice;
+    }
+
+    public function showMenu(): void // TODO: переписать нормально
+    {
+      $heroChoice = $this->getChoice();
+
+      $hero = $this->getHero($heroChoice);
+
+        // switch ($heroChoice) {
+        //     case 1:
+        //         $selectedHero = new Warrior();
+        //         break;
+        //     case 2:
+        //         $selectedHero = new Mage();
+        //         break;
+        //     case 3:
+        //         $selectedHero = new Rogue();
+        //         break;
+        //     default:
+        //         echo "Invalid choice. Exiting game.\n";
+        //         return;
+        // }
 
         echo "You have chosen: " . $selectedHero->getInfo() . "\n";
 

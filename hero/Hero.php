@@ -42,7 +42,7 @@ class Hero extends Character
         return parent::getInfo() . ", Level: {$this->level}, Experience: {$this->experience}/{$this->getExperienceToLevelUp()}"; // $this->level * 100
     }
 
-    public function usePotion(): void
+    public function usePotion(): void // TODO: прописать логику по использованию инвентаря
     {
         if ($this->potions > 0) {
             $this->potions--;

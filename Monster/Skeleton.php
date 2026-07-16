@@ -1,7 +1,7 @@
 <?php
 class Skeleton extends Monster
 {
-    private float $dmg;
+    private float $dmg; // TODO: убрать
     private int $hp;
     public function __construct()
     {
