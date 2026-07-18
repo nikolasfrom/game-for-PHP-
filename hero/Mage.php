@@ -10,14 +10,14 @@ class Mage extends Hero
     }
 
     #[Override]
-    public function attack(Character $target): void
+    public function attack(Character $target): float
     {
         $this->attackController++;
         if ($this->attackController === 3) {
             $this->attackController = 0;
-            $target->takeDamage($this->attack * 2);
+            return  $target->takeDamage($this->attack * 2);
         } else {
-            parent::attack($target);
+            return  parent::attack($target);
         }
     }
     public function getCard(): string

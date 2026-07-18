@@ -13,7 +13,7 @@ class GameEngine
 
 
 
-    public function getHero(string $heroChoice): ?Hero
+    public function getHero(int $heroChoice): ?Hero
     {
 
         return match ($heroChoice) { // DO: сделать вот так
@@ -65,7 +65,7 @@ class GameEngine
 
                 switch ($actionChoice) {
                     case 1:
-                        $hero->attack($monster);
+                        echo 'hero' . $hero->attack($monster) . '\n';
                         break;
                     case 2:
                         $hero->usePotion(); // DO: добавить разные виды зелья с разным эффектом (3 штуки)
@@ -90,7 +90,7 @@ class GameEngine
                 }
 
                 if ($monster->isAlive()) {
-                    $monster->attack($hero);
+                    echo "Monster:" . $monster->attack($hero) . "\n";
                 }
                 if ($hero->isAlive() == true && $monster->isAlive() == false) {
                     $hero->addGold($monster->getGoldReward());

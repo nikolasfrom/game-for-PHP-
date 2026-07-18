@@ -13,13 +13,13 @@ class Rogue extends Hero
         $this->criticalHitMultiplier = 2; // double damage
     }
     #[Override]
-    public function attack(Character $target): void
+    public function attack(Character $target): float
     {
         $chance = rand(1, 100);
         if ($chance <= $this->criticalHitChance) { // 25% chance to deal double damage
-            $target->takeDamage($this->attack * $this->criticalHitMultiplier);
+            return $target->takeDamage($this->attack * $this->criticalHitMultiplier);
         } else {
-            parent::attack($target);
+            return parent::attack($target);
         }
     }
     public function getCard(): string

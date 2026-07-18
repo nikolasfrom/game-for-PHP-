@@ -24,21 +24,25 @@ abstract class Character
     {
         return "Name: $this->name, Health: $this->health/$this->maxHealth, Attack: $this->attack, Defense: $this->defense";
     }
-    protected function takeDamage(int $damage): void
+    protected function takeDamage(int $damage): float
     {
+        $dmg = 0;
         if ($damage < $this->defense) {
             $damage = 1;
             $this->health -= $damage;
+            $dmg = $damage;
         } else {
             $this->health -= ($damage - $this->defense);
+            $dmg = $damage - $this->defense;
         }
         if ($this->health < 0) {
             $this->health = 0;
         }
+        return $dmg;
     }
-    public function attack(Character $target): void
+    public function attack(Character $target): float
     {
-        $target->takeDamage($this->attack);
+        return  $target->takeDamage($this->attack);
     }
     public function isAlive(): bool
     {
