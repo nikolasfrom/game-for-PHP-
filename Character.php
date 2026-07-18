@@ -44,4 +44,5 @@ abstract class Character
     {
         return $this->health > 0;
     }
+    abstract public function getCard(): string;
 }

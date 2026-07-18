@@ -1,5 +1,5 @@
 <?php
-class Monster extends Character
+abstract class Monster extends Character
 {
 
     private int $experienceReward;
@@ -32,4 +32,5 @@ class Monster extends Character
     {
         return $this->goldReward;
     }
+    abstract public function getCard(): string;
 }

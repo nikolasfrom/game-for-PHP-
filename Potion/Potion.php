@@ -1,13 +1,14 @@
 <?php
-abstract class Potion // TODO: добавить стоимость
+abstract class Potion // DO: добавить стоимость
 {
     private string $name;
     private int $healthRestore;
-
-    public function __construct(string $name, int $healthRestore)
+    private float $price;
+    public function __construct(string $name, int $healthRestore, float $price)
     {
         $this->name = $name;
         $this->healthRestore = $healthRestore;
+        $this->price = $price;
     }
 
     public function getName(): string
@@ -18,5 +19,10 @@ abstract class Potion // TODO: добавить стоимость
     public function getHealthRestore(): int
     {
         return $this->healthRestore;
+    }
+
+    public function getPrice(): float
+    {
+        return $this->price;
     }
 }

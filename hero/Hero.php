@@ -1,20 +1,20 @@
 <?php
 
-class Hero extends Character
+abstract class Hero extends Character
 {
     private int $level;
     private int $experience;
     // DO: переменная не нужна - убрать
     private int $gold;
-    private int $potions;
+    private array $inventory;
 
     public function __construct(string $name, int $health, float $attack, int $defense, int $potions,)
     {
         parent::__construct($name, $health, $attack, $defense);
-        $this->potions = $potions;
         $this->gold = 0;
         $this->level = 1;
         $this->experience = 0;
+        $this->inventory = ["Health Potion" => $potions, "Ultra Health Potion" => 0];
     }
 
     public function gainExperience(int $amount): void
@@ -42,15 +42,46 @@ class Hero extends Character
         return parent::getInfo() . ", Level: {$this->level}, Experience: {$this->experience}/{$this->getExperienceToLevelUp()}"; // $this->level * 100
     }
 
-    public function usePotion(): void // TODO: прописать логику по использованию инвентаря
+    public function usePotion(): void // DO: прописать логику по использованию инвентаря
     {
-        if ($this->potions > 0) {
-            $this->potions--;
-            $this->health += 50; // Example: restore 50 health
+        echo "Using a potion...\n";
+        foreach ($this->inventory as $potionName => $quantity) {
+            echo "{$potionName}: {$quantity}\n";
+        }
+        $potionChoice = (int)readline("Enter the number of the potion you want to use: ");
+        if ($potionChoice === 1 && $this->inventory["Health Potion"] > 0) {
+            $this->inventory["Health Potion"]--;
+            $potion = new HealthPotion();
+            $this->health += $potion->getHealthRestore();
+        } elseif ($potionChoice === 2 && $this->inventory["Ultra Health Potion"] > 0) {
+            $this->inventory["Ultra Health Potion"]--;
+            $potion = new UltraHealthPotion();
+            $this->health += $potion->getHealthRestore();
+        }
+    }
+    public function buy()
+    {
+        $shop = new Shop();
+        $shop->displayPotions();
+        echo "Enter the number of the potion you want to buy: ";
+        $choice = (int)trim(fgets(STDIN)) - 1;
+        $potion = $shop->getPotion($choice);
+        if ($potion && $this->gold >= $potion->getPrice()) {
+            $this->gold -= $potion->getPrice();
+            if ($choice == 0) {
+                $this->inventory["Health Potion"]++;
+            } elseif ($choice == 1) {
+                $this->inventory["Ultra Health Potion"]++;
+            }
+            foreach ($this->inventory as $potionName => $quantity) {
+                echo "{$potionName}: {$quantity}\n";
+            }
+        } else {
+            echo "Invalid choice or not enough gold.\n";
         }
     }
 
-    private function addGold(int $amount): void
+    public function addGold(int $amount): void
     {
         $this->gold += $amount;
     }
@@ -59,4 +90,14 @@ class Hero extends Character
     {
         return $this->level * 100;
     }
+    public function getescape(): bool // DO: перенести в класс Game
+    {
+        $escapeChance = 50; // 50% chance to escape
+        $randomNumber = rand(1, 100);
+        if ($randomNumber <= $escapeChance) {
+            return true;
+        }
+        return false;
+    }
+    abstract public function getCard(): string;
 }

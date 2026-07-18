@@ -15,7 +15,7 @@ class Shop
     {
         echo "Welcome to the Potion Shop! Here are the available potions:\n";
         foreach ($this->potions as $index => $potion) {
-            echo ($index + 1) . ". " . $potion->getName() . " - Restores " . $potion->getHealthRestore() . " HP\n";
+            echo ($index + 1) . ". " . $potion->getName() . " - Restores " . $potion->getHealthRestore() . " HP\n" . $potion->getPrice() . " gold\n";
         }
     }
 

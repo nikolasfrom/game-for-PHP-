@@ -1,14 +1,11 @@
 <?php
 class Mage extends Hero
 {
-    private float $dmg; // TODO: убрать
-    private int $hp; // TODO: убрать
+
     private int $attackController;
     public function __construct()
     {
         parent::__construct("Mage", 75, 30.0, 2, 4); // DO: мы знаем заранее все данные поэтому можем их тут прямо прописать
-        $this->hp = 75;
-        $this->dmg = 30.0;
         $this->attackController = 0;
     }
 
@@ -23,11 +20,11 @@ class Mage extends Hero
             parent::attack($target);
         }
     }
-    public function getCard(int $hp, int $dmg): string
+    public function getCard(): string
     {
         $mageCards = [
             "+-------------------+
-            | HP: {$hp}     DMG: {$dmg}     |
+            | HP: {$this->health}     DMG: {$this->attack}     |
             |                   |
             |       ( * )       |
             |       _|_|_       |
